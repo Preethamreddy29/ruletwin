@@ -40,7 +40,7 @@ jobs:
           docker build --file apps/web/Dockerfile --tag "ruletwin-web:${{ github.sha }}" .
           mkdir -p artifacts/release
       - name: Generate API image SBOM
-        uses: anchore/sbom-action@v0.24.3
+        uses: anchore/sbom-action@v0.24.4
         with:
           image: ruletwin-api:${{ github.sha }}
           format: spdx-json
@@ -48,7 +48,7 @@ jobs:
           upload-artifact: false
           upload-release-assets: false
       - name: Generate web image SBOM
-        uses: anchore/sbom-action@v0.24.3
+        uses: anchore/sbom-action@v0.24.4
         with:
           image: ruletwin-web:${{ github.sha }}
           format: spdx-json
