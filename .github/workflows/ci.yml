@@ -197,7 +197,7 @@ jobs:
           test "$(docker image inspect --format '{{.Config.User}}' ruletwin-api:ci)" = "10001:10001"
           test "$(docker image inspect --format '{{.Config.User}}' ruletwin-web:ci)" = "101:101"
       - name: Generate API image SBOM
-        uses: anchore/sbom-action@v0.24.3
+        uses: anchore/sbom-action@v0.24.4
         with:
           image: ruletwin-api:ci
           format: spdx-json
@@ -205,7 +205,7 @@ jobs:
           upload-artifact: false
           upload-release-assets: false
       - name: Generate web image SBOM
-        uses: anchore/sbom-action@v0.24.3
+        uses: anchore/sbom-action@v0.24.4
         with:
           image: ruletwin-web:ci
           format: spdx-json
